@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{host}}/v1/api/shared/download/{{code}}"
+method: GET
+scripts:
+  - type: beforeRequest
+    code: ""
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Download Shared FIle Successful", () => {
+          pm.expect(pm.response.headers.get("content-type")).to.equal("image/png");
+          pm.expect(pm.response.headesr.get("content-length")).to.be.greaterThan(2000000);
+      });
+    language: text/javascript
+order: 5000

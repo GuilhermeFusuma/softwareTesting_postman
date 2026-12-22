@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{host}}/v1/api/admin/loadAllFileList"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"pageNo\": 1,\r
+
+    \  \"pageSize\": 15,\r
+
+    \  \"filePid\": \"0\",\r
+
+    \  \"fileNameFuzzy\": \"mp4\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Load All File List Successful", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("Load file list successful");
+          pm.expect(pm.response.json().data.list[0].file_name).to.equal("ocean.mp4");
+      });
+    language: text/javascript
+order: 3479

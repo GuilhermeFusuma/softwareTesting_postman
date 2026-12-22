@@ -1,0 +1,50 @@
+$kind: http-request
+url: "{{host}}/v1/api/admin/allocateUserSpace"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"userId\": \"{{USER_ID}}\",\r
+
+    \  \"changeSpace\": 125\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: |-
+      const updateStatusUrl = pm.collectionVariables.get("host") + "/v1/api/admin/updateUserSatus";
+      const adminToken = pm.environment.get("ADMIN_TOKEN");
+      const userId = pm.environment.get("USER_ID");
+
+      const postRequest = {
+          url: updateStatusUrl,
+          method: "POST",
+          header: {
+              "content-type": "application/json",
+              "Authorization": "Bearer " + adminToken
+          },
+          body: {
+              mode: "raw",
+              raw: JSON.stringify({
+                  "userId": userId,
+                  "status": 1
+              })
+          }
+      };
+      pm.sendRequest(postRequest, (err, response) => {
+          if (err) {
+              console.error(err);
+              return;
+          }
+          console.log(response.json());
+      });
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Allocate User Space Successful", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("Allocate space successfully");
+      });
+    language: text/javascript
+order: 2000

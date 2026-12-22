@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{host}}/v1/api/account/updateUserAvatar"
+method: PUT
+headers:
+  Authorization: Bearer {{ACCESS_TOKEN}}
+body:
+  type: formdata
+  content:
+    - type: file
+      key: avatar
+      src:
+        - postman-cloud:///1f1fe128-4915-4720-83bd-764cc12d7d49
+      disabled: false
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Update User Avatar Successful", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("Update avatar success");
+      });
+    language: text/javascript
+order: 6000

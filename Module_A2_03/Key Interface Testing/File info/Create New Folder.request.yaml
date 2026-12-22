@@ -1,0 +1,33 @@
+$kind: http-request
+url: "{{host}}/v1/api/file/newFolder"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"filePid\": \"0\",\r
+
+    \  \"folderName\": \"{{folderName}}\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: |-
+      const letters = "qwertyuipoasdfghjklzxcvbnm";
+      const name = Array.from({ length: 8 }, () => 
+          letters[Math.floor(Math.random() * letters.length)]
+      ).join("");
+      pm.variables.set("folderName", name);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Create new folder success", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().data.file_pid).to.equal("0");
+
+          const folderName = pm.variables.get("folderName");
+
+          pm.expect(pm.response.json().data.file_name).to.equal(folderName);
+      });
+    language: text/javascript
+order: 1000

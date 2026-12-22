@@ -1,0 +1,73 @@
+$kind: http-request
+url: "{{host}}/v1/api/account/register"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"{{sc_email}}\",\r
+
+    \  \"nickName\": \"{{sc_name}}\",\r
+
+    \  \"password\": \"scuser0987\",\r
+
+    \  \"verificationCode\": \"{{verificationCode}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |+
+      const loadUrl = pm.collectionVariables.get("host") + "/v1/api/admin/loadUserList";
+      const adminToken = pm.environment.get("ADMIN_TOKEN");
+      const postRequest = {
+          url: loadUrl,
+          method: "POST",
+          header: {
+              "content-type": "application/json",
+              "Authorization": "Bearer " + adminToken
+          },
+          body: {
+              mode: "raw",
+              raw: JSON.stringify({
+                  "pageNo": 1,
+                  "pageSize": 15,
+                  "fuzzyQuery": pm.collectionVariables.get("sc_email"),
+                  "status": 1
+              })
+          }
+      }
+      pm.sendRequest(postRequest, (err, response) => {
+          if (err) {
+              console.error(err);
+              return;
+          }
+          pm.test("Successful User Registration", () => {
+              pm.expect(pm.response.json().code).to.equal(201);
+              pm.expect(pm.response.json().message).to.equal("Registered successfully");
+
+              const exists = response.json().data.list.some(u => u.email === pm.collectionVariables.get("sc_email"))
+              pm.expect(exists).to.be.true;
+          });
+      });
+
+    language: text/javascript
+  - type: beforeRequest
+    code: |-
+      const codeUrl = pm.collectionVariables.get("host") + "/v1/api/account/checkCode";
+      pm.sendRequest(codeUrl, (err, response) => {
+          if (err) {
+              console.error(err);
+              return;
+          }
+          const code = response.json().data;
+          pm.variables.set("verificationCode", code);
+      });
+
+      const email = "auto_" + Date.now() + "@test.com";
+      pm.collectionVariables.set("sc_email", email);
+
+      letters = "qwertyuipoasdfghjklzxcvbnm";
+      const nickname = Array.from({ length: 8 }, () => letters[Math.floor(Math.random() * letters.length)]).join("");
+      pm.collectionVariables.set("sc_name", nickname);
+    language: text/javascript
+order: 920

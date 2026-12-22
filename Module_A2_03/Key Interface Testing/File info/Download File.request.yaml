@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{host}}/v1/api/file/download/{{code}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("File download success", () => {
+          pm.expect(pm.response.headers.get("content-type")).to.equal("image/png");
+          const size = parseInt(pm.response.headers.get("content-length"));
+          pm.expect(size).to.be.greaterThan(2000000);
+      });
+    language: text/javascript
+order: 6000

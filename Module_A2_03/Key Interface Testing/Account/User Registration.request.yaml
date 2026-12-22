@@ -1,0 +1,45 @@
+$kind: http-request
+url: "{{host}}/v1/api/account/register"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"{{NEW_EMAIL}}\",\r
+
+    \  \"nickName\": \"{{randomName}}\",\r
+
+    \  \"password\": \"12345678\",\r
+
+    \  \"verificationCode\": \"{{verificationCode}}\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: |-
+      const codeUrl = pm.collectionVariables.get("host") + "/v1/api/account/checkCode";
+
+      pm.sendRequest(codeUrl, (err, response) => {
+          if (err) {
+              console.error(err);
+              return
+          }
+          const code = response.json().data;
+          pm.variables.set("verificationCode", code);
+      });
+
+      const email = "auto_" + Date.now() + "@test.com";
+      pm.environment.set("NEW_EMAIL", email);
+
+      letters = "qwertyuipoasdfghjklzxcvbnm";
+      const nickname = Array.from({ length: 8 }, () => letters[Math.floor(Math.random() * letters.length)]).join("");
+      pm.variables.set("randomName", nickname);
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("User Registration Successful", () => {
+          pm.expect(pm.response.json().code).to.equal(201);
+          pm.expect(pm.response.json().message).to.equal("Registered successfully");
+      });
+    language: text/javascript
+order: 2000

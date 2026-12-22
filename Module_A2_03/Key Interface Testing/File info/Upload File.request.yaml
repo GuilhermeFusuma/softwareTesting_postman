@@ -1,0 +1,40 @@
+$kind: http-request
+url: "{{host}}/v1/api/file/uploadFile"
+method: POST
+body:
+  type: formdata
+  content:
+    - type: file
+      key: file
+      src:
+        - postman-cloud:///1f1fe131-1d85-4520-98e5-7d1ac7f55020
+      disabled: false
+    - type: text
+      key: fileName
+      value: landscape.png
+      disabled: false
+    - type: text
+      key: filePid
+      value: "0"
+      disabled: false
+    - type: text
+      key: fileMd5
+      value: dc2e415e620228b2ba2b11aa35140a54
+      disabled: false
+    - type: text
+      key: chunkIndex
+      value: "0"
+      disabled: false
+    - type: text
+      key: chunkTotal
+      value: "1"
+      disabled: false
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("File upload success", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("Successful");
+      });
+    language: text/javascript
+order: 2000

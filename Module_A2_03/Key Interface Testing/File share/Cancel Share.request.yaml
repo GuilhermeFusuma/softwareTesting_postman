@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{host}}/v1/api/share/cancelShare"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"shareIds\": \"{{SHARE_ID}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Cancel Share Successful", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("Operate successfully");
+      });
+    language: text/javascript
+order: 4000

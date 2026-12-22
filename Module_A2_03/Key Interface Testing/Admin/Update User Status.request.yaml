@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{host}}/v1/api/admin/updateUserSatus"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"userId\": \"{{USER_ID}}\",\r
+
+    \  \"status\": 0\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Update User Status Successful", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("User status updated successfully");
+      });
+    language: text/javascript
+order: 1000

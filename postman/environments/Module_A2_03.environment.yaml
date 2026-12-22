@@ -1,0 +1,20 @@
+name: Module_A2_03
+values:
+  - key: NEW_EMAIL
+    value: ''
+  - key: ACCESS_TOKEN
+    value: ''
+  - key: ADMIN_TOKEN
+    value: ''
+  - key: FOLDER_1
+    value: ''
+  - key: FOLDER_2
+    value: ''
+  - key: FOLDER_3
+    value: ''
+  - key: SHARED_ID
+    value: ''
+  - key: SHARE_ID
+    value: ''
+  - key: USER_ID
+    value: ''

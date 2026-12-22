@@ -1,0 +1,18 @@
+# Use this workspace to collaborate
+workspace:
+  id: af7f4394-8f2b-4de4-95b7-9bb6aacefb0b
+
+localResources:
+  collections:
+    - ../Module_A2_03
+  specs:
+    - ../postman/specs/TESTE/TESTE.json
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../Module_A2_03: 57280112-d031a193-a742-4941-ab64-1615aa4f4820
+resourceNameMappings:
+  specs:
+    - ../postman/specs/TESTE/TESTE.json: TESTE

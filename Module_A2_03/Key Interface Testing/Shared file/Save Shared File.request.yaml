@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{host}}/v1/api/shared/saveSharedFile"
+method: POST
+headers:
+  Authorization: Bearer {{ACCESS_TOKEN}}
+body:
+  type: json
+  content: "{\r
+
+    \  \"shareId\": \"{{SHARED_ID}}\",\r
+
+    \  \"selectedFileIds\": \"{{SHARED_FILE_ID}}\",\r
+
+    \  \"myFolderId\": \"{{SHARED_FILE_ID}}\"\r
+
+    }"
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Download Shared FIle Successful", () => {
+          pm.expect(pm.response.code).to.equal(200);
+          pm.expect(pm.response.message).to.equal("Successful");
+      });
+    language: text/javascript
+  - type: beforeRequest
+    code: ""
+    language: text/javascript
+order: 4000

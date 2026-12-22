@@ -1,0 +1,41 @@
+$kind: http-request
+url: "{{host}}/v1/api/file/getFile/{{fileId}}"
+method: GET
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Get file success", () => {
+          pm.expect(pm.response.headers.get("content-type")).to.equal("image/png");
+          const imageSize = parseInt(pm.response.headers.get("content-length"));
+          pm.expect(imageSize).to.be.greaterThan(2000000);
+      });
+    language: text/javascript
+  - type: beforeRequest
+    code: |-
+      const fileListUrl = pm.collectionVariables.get("host") + "/v1/api/file/loadFileList";
+      const adminToken = pm.environment.get("ADMIN_TOKEN");
+      const postRequest = {
+          url: fileListUrl,
+          method: "POST",
+          header: {
+              "content-type": "application/json",
+              "Authorization": "Bearer " + adminToken
+              },
+          body: {
+              mode: "raw",
+              raw: JSON.stringify({
+                  filePid: "0"
+              })
+          }
+      };
+
+      pm.sendRequest(postRequest, (err, response) => {
+          if (err) {
+              console.error(err);
+              return;
+          }
+          const fileId = response.json().data.list[0].file_id;
+          pm.variables.set("fileId", fileId);
+      });
+    language: text/javascript
+order: 4000

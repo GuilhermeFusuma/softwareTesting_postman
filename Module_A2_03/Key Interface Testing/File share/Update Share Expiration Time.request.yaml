@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{host}}/v1/api/share/updateExpirationTime"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"shareId\": \"{{SHARE_ID}}\",\r
+
+    \  \"validType\": 5,\r
+
+    \  \"expirationTime\": \"{{expirationTime}}\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: |-
+      const data = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000);
+      const iso = data.toISOString(); // 2027-01-05T21:29:59.939Z
+
+      pm.variables.set("expirationTime", iso.slice(0, 19)); // sem milissegundos
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Update Share Expiration Time Successful", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("Operate successfully");
+      });
+    language: text/javascript
+order: 3000

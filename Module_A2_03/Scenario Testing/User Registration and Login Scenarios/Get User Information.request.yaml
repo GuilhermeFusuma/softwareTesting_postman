@@ -1,0 +1,8 @@
+$kind: http-request
+url: ""
+method: GET
+scripts:
+  - type: beforeRequest
+    code: ""
+    language: text/javascript
+order: 2000

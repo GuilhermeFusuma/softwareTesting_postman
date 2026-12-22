@@ -1,0 +1,63 @@
+$kind: http-request
+url: "{{host}}/v1/api/share/shareFile"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"fileId\": \"{{fileId}}\",\r
+
+    \  \"validType\": 1,\r
+
+    \  \"code\": \"123456\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: |-
+      const fileListUrl = pm.collectionVariables.get("host") + "/v1/api/file/loadFileList";
+      const adminToken = pm.environment.get("ADMIN_TOKEN");
+      const postRequest = {
+          url: fileListUrl,
+          method: "POST",
+          header: {
+              "content-type": "application/json",
+              "Authorization": "Bearer " + adminToken
+              },
+          body: {
+              mode: "raw",
+              raw: JSON.stringify({
+                  filePid: "0"
+              })
+          }
+      };
+
+      pm.sendRequest(postRequest, (err, response) => {
+          if (err) {
+              console.error(err);
+              return;
+          }
+          const fileId = response.json().data.list[0].file_id;
+          pm.variables.set("fileId", fileId);
+      });
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Share File successful", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("Successful");
+          
+          const expectedFileId = pm.variables.get("fileId");
+          pm.expect(pm.response.json().data.file_id).to.equal(expectedFileId);
+
+          const expireTime = new Date(pm.response.json().data.expire_time).getTime();
+          const shareTime = new Date(pm.response.json().data.share_time).getTime();
+
+          const timeDiff = (expireTime - shareTime) / (1000 * 60 * 60 * 24);
+          pm.expect(timeDiff).to.equal(14);
+
+          const shareId = pm.response.json().data.share_id;
+          pm.environment.set("SHARE_ID", shareId);
+      });
+    language: text/javascript
+order: 1000

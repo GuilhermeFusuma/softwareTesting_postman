@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{host}}/v1/api/file/"
+method: POST
+order: 3000

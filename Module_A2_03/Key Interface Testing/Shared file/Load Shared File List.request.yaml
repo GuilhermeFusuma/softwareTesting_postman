@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{host}}/v1/api/shared/loadFileList"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"shareId\": \"{{SHARED_ID}}\",\r
+
+    \  \"filePid\": \"0\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Load Shared File List Successful", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("Load file list successful");
+          console.log(pm.response.json());
+          pm.expect(pm.response.json().data.list[0].file_name).to.equal("landscape.png");    
+          pm.expect(pm.response.json().data.has_more).to.be.false;
+      });
+    language: text/javascript
+order: 3000

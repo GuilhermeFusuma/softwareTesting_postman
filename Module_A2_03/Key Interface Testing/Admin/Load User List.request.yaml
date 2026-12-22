@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{host}}/v1/api/admin/loadUserList"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"pageNo\": 1,\r
+
+    \  \"pageSize\": 15,\r
+
+    \  \"fuzzyQuery\": \"{{NEW_EMAIL}}\",\r
+
+    \  \"status\": 1\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Load User List Successful", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("Successful");
+          pm.expect(pm.response.json().data.has_more).to.be.false;
+
+          if (pm.response.json().data.list.length > 0) { 
+              pm.environment.set("USER_ID", pm.response.json().data.list[0].id);
+          }
+      });
+    language: text/javascript
+order: 646

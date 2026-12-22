@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{host}}/v1/api/file/changeFileFolder"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"fileIds\": \"string\",\r
+
+    \  \"filePid\": \"string\"\r
+
+    }"
+order: 7000

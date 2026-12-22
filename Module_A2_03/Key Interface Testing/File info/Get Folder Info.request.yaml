@@ -1,0 +1,51 @@
+$kind: http-request
+url: "{{host}}/v1/api/file/FolderInfo"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"folderPath\": \"{{FOLDER_1}}/{{FOLDER_2}}/{{FOLDER_3}}\"\r
+
+    }"
+scripts:
+  - type: beforeRequest
+    code: |-
+      const createFileUrl = pm.collectionVariables.get("host") + "/v1/api/file/newFolder";
+      const token = pm.environment.get("ADMIN_TOKEN");
+      let folderPath = "";
+
+      for(let i = 1; i < 4; i++) {
+          const postRequest = {
+              url: createFileUrl,
+              method: "POST",
+              header: {
+                  "content-type": "application/json",
+                  "Authorization": "Bearer " + token
+              },
+              body: {
+                  mode: "raw",
+                  raw: JSON.stringify({
+                      filePid: "0",
+                      folderName: "/" + folderPath + "folder_" + i
+                  })
+              }
+          };
+
+          pm.sendRequest(postRequest, (err, response) => {
+              if (err) {
+                  console.error(err);
+                  return;
+              } else if (response.json().code == 200) {
+                  const fileId = response.json().data.file_id;
+                  const folderName = "FOLDER_"+i;
+                  pm.environment.set(folderName, fileId);
+                  folderPath += folderName.toLowerCase() + "/";
+                  console.log(folderPath);
+              } else {
+                  console.log(response.json());
+              }
+          });
+      };
+    language: text/javascript
+order: 5000

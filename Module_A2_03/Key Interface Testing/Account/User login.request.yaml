@@ -1,0 +1,37 @@
+$kind: http-request
+url: "{{host}}/v1/api/account/login"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"{{NEW_EMAIL}}\",\r
+
+    \  \"password\": \"12345678\",\r
+
+    \  \"verificationCode\": \"{{verificationCode}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("User Login Successful", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("Login successful");
+          pm.expect(pm.response.json().data.access_token).to.not.equal(null);
+      });
+    language: text/javascript
+  - type: beforeRequest
+    code: |+
+      const codeUrl = pm.collectionVariables.get("host") + "/v1/api/account/checkCode";
+      pm.sendRequest(codeUrl, (err, response) => {
+          if (err) {
+              console.error(err);
+              return
+          }
+          const code = response.json().data;
+          pm.variables.set("verificationCode", code);
+      })
+
+    language: text/javascript
+order: 3000

@@ -1,0 +1,75 @@
+$kind: http-request
+url: "{{host}}/v1/api/shared/checkShareCode"
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"shareId\": \"{{SHARED_ID}}\",\r
+
+    \  \"code\": \"{{code}}\"\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Check Share Code Successful", () => {
+          pm.expect(pm.response.json().code).to.equal(200);
+          pm.expect(pm.response.json().message).to.equal("Successful");
+      });
+    language: text/javascript
+  - type: beforeRequest
+    code: |+
+      const fileListUrl = pm.collectionVariables.get("host") + "/v1/api/file/loadFileList";
+      const adminToken = pm.environment.get("ADMIN_TOKEN");
+      const fileRequest = {
+          url: fileListUrl,
+          method: "POST",
+          header: {
+              "content-type": "application/json",
+              "Authorization": "Bearer " + adminToken
+              },
+          body: {
+              mode: "raw",
+              raw: JSON.stringify({
+                  filePid: "0"
+              })
+          }
+      };
+
+      pm.sendRequest(fileRequest, (err, response) => {
+          if (err) {
+              console.error(err);
+              return;
+          }
+          const fileId = response.json().data.list[0].file_id;
+
+          const shareUrl = pm.collectionVariables.get("host") + "/v1/api/share/shareFile";
+          const shareRequest = {
+              url: shareUrl,
+              method: "POST",
+              header: {
+                  "content-type": "application/json",
+                  "Authorization": "Bearer " + adminToken
+              },
+              body: {
+                  mode: "raw",
+                  raw: JSON.stringify({
+                      "fileId": fileId,
+                      "validType": 2,
+                      "code": "123456"
+                  })
+              }
+          };
+          pm.sendRequest(shareRequest, (err, response) => {
+              if (err) {
+                  console.error(err);
+                  return;
+              }
+              pm.variables.set("code", response.json().data.code);
+              pm.environment.set("SHARED_ID", response.json().data.share_id);
+          });
+      });
+
+    language: text/javascript
+order: 1000

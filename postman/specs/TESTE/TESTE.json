@@ -1,0 +1,772 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "TESTE",
+    "version": "1.0.0",
+    "description": ""
+  },
+  "servers": [
+    {
+      "url": "{{host}}"
+    },
+    {
+      "url": ""
+    }
+  ],
+  "paths": {
+    "/v1/api/account/checkCode": {
+      "get": {
+        "summary": "Generate Verification Code",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Account"
+        ]
+      }
+    },
+    "/v1/api/account/register": {
+      "post": {
+        "summary": "User Registration",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Account"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "nickName": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "utc-millisec"
+                  },
+                  "verificationCode": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{NEW_EMAIL}}",
+                "nickName": "{{randomName}}",
+                "password": "12345678",
+                "verificationCode": "{{verificationCode}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/account/login": {
+      "post": {
+        "summary": "User login",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Account"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "utc-millisec"
+                  },
+                  "verificationCode": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{NEW_EMAIL}}",
+                "password": "12345678",
+                "verificationCode": "{{verificationCode}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/account/resetPwd": {
+      "post": {
+        "summary": "Reset Password",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Account"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "newPassword": {
+                    "type": "string"
+                  },
+                  "verificationCode": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "email": "{{NEW_EMAIL}}",
+                "newPassword": "user12345",
+                "verificationCode": "{{verificationCode}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/account/getAvatar/{userId}": {
+      "get": {
+        "summary": "Get Avatar",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{ACCESS_TOKEN}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Account"
+        ]
+      },
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "example": "{{userId}}"
+        }
+      ]
+    },
+    "/v1/api/account/updateUserAvatar": {
+      "put": {
+        "summary": "Update User Avatar",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{ACCESS_TOKEN}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Account"
+        ]
+      }
+    },
+    "/v1/api/file/newFolder": {
+      "post": {
+        "summary": "Create New Folder",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "File info"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filePid": {
+                    "type": "string",
+                    "format": "utc-millisec"
+                  },
+                  "folderName": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "filePid": "0",
+                "folderName": "{{folderName}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/file/uploadFile": {
+      "post": {
+        "summary": "Upload File",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "File info"
+        ]
+      }
+    },
+    "/v1/api/file/": {
+      "post": {
+        "summary": "Upload File Base64",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "File info"
+        ]
+      }
+    },
+    "/v1/api/file/getFile/{fileId}": {
+      "get": {
+        "summary": "Get File",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "File info"
+        ]
+      },
+      "parameters": [
+        {
+          "name": "fileId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "example": "{{fileId}}"
+        }
+      ]
+    },
+    "/v1/api/file/FolderInfo": {
+      "post": {
+        "summary": "Get Folder Info",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "File info"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "folderPath": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "folderPath": "{{FOLDER_1}}/{{FOLDER_2}}/{{FOLDER_3}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/file/download/{code}": {
+      "get": {
+        "summary": "Download File",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "File info"
+        ]
+      },
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "example": "{{code}}"
+        }
+      ]
+    },
+    "/v1/api/file/changeFileFolder": {
+      "post": {
+        "summary": "Change File Folder",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "File info"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fileIds": {
+                    "type": "string"
+                  },
+                  "filePid": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "fileIds": "string",
+                "filePid": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/share/shareFile": {
+      "post": {
+        "summary": "Share File",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "File share"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "fileId": {
+                    "type": "string"
+                  },
+                  "validType": {
+                    "type": "integer"
+                  },
+                  "code": {
+                    "type": "string",
+                    "format": "color"
+                  }
+                }
+              },
+              "example": {
+                "fileId": "{{fileId}}",
+                "validType": 1,
+                "code": "123456"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/share/loadShareList": {
+      "post": {
+        "summary": "Load Share List",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "File share"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pageNo": {
+                    "type": "integer"
+                  },
+                  "pageSize": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "pageNo": 1,
+                "pageSize": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/share/updateExpirationTime": {
+      "post": {
+        "summary": "Update Share Expiration Time",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "File share"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "shareId": {
+                    "type": "string"
+                  },
+                  "validType": {
+                    "type": "integer"
+                  },
+                  "expirationTime": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "shareId": "{{SHARE_ID}}",
+                "validType": 5,
+                "expirationTime": "{{expirationTime}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/share/cancelShare": {
+      "post": {
+        "summary": "Cancel Share",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "File share"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "shareIds": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "shareIds": "{{SHARE_ID}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/shared/checkShareCode": {
+      "post": {
+        "summary": "Check Share Code",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Shared file"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "shareId": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "shareId": "{{SHARED_ID}}",
+                "code": "{{code}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/shared/{SHARED_ID}/shareInfo": {
+      "get": {
+        "summary": "Get Shared Info",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Shared file"
+        ]
+      },
+      "parameters": [
+        {
+          "name": "SHARED_ID",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "example": "{{SHARED_ID}}"
+        }
+      ]
+    },
+    "/v1/api/shared/loadFileList": {
+      "post": {
+        "summary": "Load Shared File List",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Shared file"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "shareId": {
+                    "type": "string"
+                  },
+                  "filePid": {
+                    "type": "string",
+                    "format": "utc-millisec"
+                  }
+                }
+              },
+              "example": {
+                "shareId": "{{SHARED_ID}}",
+                "filePid": "0"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/shared/saveSharedFile": {
+      "post": {
+        "summary": "Save Shared File",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Bearer {{ACCESS_TOKEN}}"
+          }
+        ],
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Shared file"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "shareId": {
+                    "type": "string"
+                  },
+                  "selectedFileIds": {
+                    "type": "string"
+                  },
+                  "myFolderId": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "shareId": "{{SHARED_ID}}",
+                "selectedFileIds": "{{SHARED_FILE_ID}}",
+                "myFolderId": "{{SHARED_FILE_ID}}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/shared/download/{code}": {
+      "get": {
+        "summary": "Download Shared File",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Shared file"
+        ]
+      },
+      "parameters": [
+        {
+          "name": "code",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          },
+          "example": "{{code}}"
+        }
+      ]
+    },
+    "/v1/api/admin/loadUserList": {
+      "post": {
+        "summary": "Load User List",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Admin"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pageNo": {
+                    "type": "integer"
+                  },
+                  "pageSize": {
+                    "type": "integer"
+                  },
+                  "fuzzyQuery": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "pageNo": 1,
+                "pageSize": 15,
+                "fuzzyQuery": "{{NEW_EMAIL}}",
+                "status": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/admin/updateUserSatus": {
+      "post": {
+        "summary": "Update User Status",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Admin"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string"
+                  },
+                  "status": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "userId": "{{USER_ID}}",
+                "status": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/admin/allocateUserSpace": {
+      "post": {
+        "summary": "Allocate User Space",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Admin"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "userId": {
+                    "type": "string"
+                  },
+                  "changeSpace": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "userId": "{{USER_ID}}",
+                "changeSpace": 125
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/api/admin/loadAllFileList": {
+      "post": {
+        "summary": "Load All File List",
+        "responses": {},
+        "tags": [
+          "Key Interface Testing",
+          "Admin"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pageNo": {
+                    "type": "integer"
+                  },
+                  "pageSize": {
+                    "type": "integer"
+                  },
+                  "filePid": {
+                    "type": "string",
+                    "format": "utc-millisec"
+                  },
+                  "fileNameFuzzy": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "pageNo": 1,
+                "pageSize": 15,
+                "filePid": "0",
+                "fileNameFuzzy": "mp4"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Get User Information",
+        "responses": {},
+        "tags": [
+          "Scenario Testing",
+          "User Registration and Login Scenarios"
+        ]
+      }
+    }
+  }
+}
